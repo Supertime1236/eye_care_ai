@@ -358,14 +358,6 @@ class _EyeTestScreenState extends State<EyeTestScreen> {
     });
   }
 
-  void _startNearVision() {
-    setState(() {
-      _phase = _Phase.nearVision;
-      _nearIndex = 0;
-      _nearCharacter = _kNearCharacters[_random.nextInt(_kNearCharacters.length)];
-    });
-  }
-
   void _answerNearVision(String picked) {
     if (picked != _nearCharacter) {
       _finishNearVision(_nearIndex);

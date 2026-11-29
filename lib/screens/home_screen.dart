@@ -1312,7 +1312,6 @@ class _ScoreFactorRow extends StatelessWidget {
     required this.percent,
     required this.noDataLabel,
     required this.explanation,
-    this.isExperimental = false,
   });
 
   final String icon;
@@ -1322,10 +1321,6 @@ class _ScoreFactorRow extends StatelessWidget {
   // Giải thích cách tính % của yếu tố này — hiện trong bottom sheet khi
   // người dùng chạm vào dòng này.
   final String explanation;
-  // Giữ lại tham số này để tương thích ngược — không còn yếu tố nào dùng
-  // isExperimental = true nữa (Khoảng cách đã bị gỡ bỏ), nhưng để đây phòng
-  // khi thêm yếu tố thử nghiệm khác trong tương lai.
-  final bool isExperimental;
 
   void _showExplanation(BuildContext context) {
     final strings = context.read<LanguageProvider>().strings;
@@ -1363,23 +1358,6 @@ class _ScoreFactorRow extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (isExperimental) ...[
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: AppColors.warning.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      strings.experimentalTag,
-                      style: Theme.of(sheetContext).textTheme.labelSmall?.copyWith(
-                            color: AppColors.warning,
-                            fontWeight: FontWeight.w700,
-                          ),
-                    ),
-                  ),
-                ],
                 const SizedBox(height: 12),
                 Text(
                   explanation,
@@ -1421,10 +1399,6 @@ class _ScoreFactorRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            if (isExperimental) ...[
-              Icon(Icons.science_outlined, size: 12, color: Colors.white.withValues(alpha: 0.7)),
-              const SizedBox(width: 4),
-            ],
             Icon(
               Icons.info_outline_rounded,
               size: 13,

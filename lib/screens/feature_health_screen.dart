@@ -10,7 +10,7 @@ import '../theme/app_colors.dart';
 import '../utils/permission_helper.dart';
 import '../widgets/shared_widgets.dart';
 
-enum _Level { ok, needed, optional }
+enum _Level { needed, optional }
 
 class _Check {
   const _Check({
